@@ -1,0 +1,29 @@
+def readFile(path):
+    time = []
+    accel = []
+    with open(path, encoding="utf-8") as f:
+        lineNumber = 0
+        for line in f:
+            lineNumber += 1
+            line = line.strip()
+            if line == "":
+                continue                      # puste linie pomijamy
+
+            parts = line.split(";")
+            if len(parts) != 2:
+                raise ValueError("Linia " + str(lineNumber) + ": powinny byc 2 kolumny")
+
+            try:
+                t = float(parts[0])
+                a = float(parts[1])
+            except ValueError:
+                if lineNumber == 1:
+                    continue                  # 1. linia to naglowek, pomijamy
+                raise ValueError("Linia " + str(lineNumber) + ": to nie sa liczby")
+
+            time.append(t)
+            accel.append(a)
+
+    if len(accel) == 0:
+        raise ValueError("Plik nie zawiera danych")
+    return time, accel
